@@ -1,0 +1,10 @@
+Test ID,Test Description,Expected Result,Status
+TC001,Successful admin login,Login successful,PASS
+TC002,Invalid login,Return 401 Unauthorized,PASS
+TC003,Unauthenticated access,Return 401 Unauthorized,PASS
+TC004,Admin adds student,Student created successfully,PASS
+TC005,Student cannot add student,Return 403 Forbidden,PASS
+TC006,Faculty updates academic details,Academic details updated,PASS
+TC007,Reject marks above 100,Return 400 Bad Request,PASS
+TC008,Student views own record only,Only own record displayed,PASS
+TC009,Export student records to CSV,CSV file downloaded,PASS

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record Management | Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+
+    <div class="login-container">
+        <div class="login-icon">🎓</div>
+
+        <h1>Student Record Management</h1>
+        <p class="subtitle">AWS Cloud-Based Academic Portal</p>
+
+        <form id="loginForm">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter username" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter password" required>
+
+            <button type="submit">Login</button>
+            <p id="loginMessage"></p>
+        </form>
+
+        <div class="demo-accounts">
+            <h3>Demo Login Accounts</h3>
+            <p><b>Admin:</b> admin / admin123</p>
+            <p><b>Faculty:</b> faculty / faculty123</p>
+            <p><b>Student:</b> student1 / student123</p>
+        </div>
+
+        <p class="footer-text">Student Record Management System © 2026</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

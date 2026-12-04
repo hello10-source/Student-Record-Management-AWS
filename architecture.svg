@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="700" viewBox="0 0 1100 700">
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10"
+            refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#475569"/>
+    </marker>
+
+    <style>
+      .title { font: bold 27px Arial; fill: #0f172a; }
+      .subtitle { font: 15px Arial; fill: #475569; }
+      .heading { font: bold 17px Arial; fill: #0f172a; }
+      .text { font: 14px Arial; fill: #334155; }
+      .small { font: 12px Arial; fill: #475569; }
+      .box { stroke-width: 2; rx: 12; }
+      .arrow {
+        stroke: #475569;
+        stroke-width: 2.5;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+    </style>
+  </defs>
+
+  <rect width="1100" height="700" fill="#f8fafc"/>
+
+  <text x="550" y="45" text-anchor="middle" class="title">
+    Student Record Management System
+  </text>
+
+  <text x="550" y="72" text-anchor="middle" class="subtitle">
+    Application Architecture – Local Prototype and Proposed AWS Deployment
+  </text>
+
+  <!-- Users -->
+  <rect x="390" y="105" width="320" height="75"
+        fill="#dbeafe" stroke="#2563eb" class="box"/>
+
+  <text x="550" y="135" text-anchor="middle" class="heading">
+    Users
+  </text>
+
+  <text x="550" y="158" text-anchor="middle" class="text">
+    Admin • Faculty • Students
+  </text>
+
+  <!-- Browser -->
+  <rect x="390" y="225" width="320" height="75"
+        fill="#e0e7ff" stroke="#6366f1" class="box"/>
+
+  <text x="550" y="255" text-anchor="middle" class="heading">
+    Web Browser
+  </text>
+
+  <text x="550" y="278" text-anchor="middle" class="text">
+    HTML • CSS • JavaScript
+  </text>
+
+  <path d="M550 180 V225" class="arrow"/>
+
+  <!-- Flask Application -->
+  <rect x="390" y="345" width="320" height="90"
+        fill="#dcfce7" stroke="#16a34a" class="box"/>
+
+  <text x="550" y="377" text-anchor="middle" class="heading">
+    Flask Application
+  </text>
+
+  <text x="550" y="401" text-anchor="middle" class="text">
+    Login • Role-Based Access • Student CRUD
+  </text>
+
+  <text x="550" y="420" text-anchor="middle" class="small">
+    CSV Export • Academic Updates
+  </text>
+
+  <path d="M550 300 V345" class="arrow"/>
+
+  <!-- Database -->
+  <rect x="90" y="510" width="350" height="100"
+        fill="#fef3c7" stroke="#d97706" class="box"/>
+
+  <text x="265" y="543" text-anchor="middle" class="heading">
+    Database
+  </text>
+
+  <text x="265" y="568" text-anchor="middle" class="text">
+    SQLite – Local Prototype
+  </text>
+
+  <text x="265" y="590" text-anchor="middle" class="small">
+    Proposed AWS service: Amazon RDS
+  </text>
+
+  <path d="M470 435 L300 510" class="arrow"/>
+
+  <!-- S3 Storage -->
+  <rect x="660" y="510" width="350" height="100"
+        fill="#ffedd5" stroke="#ea580c" class="box"/>
+
+  <text x="835" y="543" text-anchor="middle" class="heading">
+    Cloud Backup Storage
+  </text>
+
+  <text x="835" y="568" text-anchor="middle" class="text">
+    Floci S3 – Local S3 Emulation
+  </text>
+
+  <text x="835" y="590" text-anchor="middle" class="small">
+    Proposed AWS service: Amazon S3
+  </text>
+
+  <path d="M630 435 L800 510" class="arrow"/>
+
+  <!-- Storage Layer -->
+  <rect x="55" y="475" width="990" height="175"
+        rx="18" fill="none" stroke="#94a3b8"
+        stroke-width="2" stroke-dasharray="8 6"/>
+
+  <rect x="420" y="636" width="260" height="25"
+        fill="#f8fafc"/>
+
+  <text x="550" y="654" text-anchor="middle" class="small">
+    Storage and Database Layer
+  </text>
+
+  <!-- Proposed AWS Services -->
+  <rect x="150" y="85" width="800" height="25"
+        rx="6" fill="#ede9fe" stroke="#8b5cf6"/>
+
+  <text x="550" y="103" text-anchor="middle" class="small">
+    Proposed Deployment: AWS VPC • EC2 • IAM • RDS • S3
+  </text>
+
+  <text x="550" y="685" text-anchor="middle" class="small">
+    Note: EC2, VPC, IAM and RDS are proposed architecture components,
+    not deployed in this prototype.
+  </text>
+
+</svg>

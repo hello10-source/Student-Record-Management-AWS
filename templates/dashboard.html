@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record Management Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+    <div>
+        <h2>🎓 Student Management Portal</h2>
+        <p>AWS Cloud-Based Academic System</p>
+    </div>
+
+    <div class="user-info">
+        <span id="welcomeUser">Welcome</span>
+        <span id="userRole" class="role-badge"></span>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+</header>
+
+<main class="dashboard">
+
+    <!-- SUMMARY CARDS -->
+    <section class="summary-cards">
+
+        <div class="summary-card">
+            <h3>Total Students</h3>
+            <p id="totalStudents">0</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Average Marks</h3>
+            <p id="averageMarks">0%</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Average Attendance</h3>
+            <p id="averageAttendance">0%</p>
+        </div>
+
+    </section>
+
+
+    <!-- ADD STUDENT -->
+    <section class="panel" id="addStudentPanel">
+
+        <h2>Add New Student</h2>
+
+        <form id="addStudentForm" class="student-form">
+
+            <input id="rollNo" placeholder="Roll Number" required>
+
+            <input id="studentName" placeholder="Student Name" required>
+
+            <input id="course" placeholder="Course" required>
+
+            <input id="email" type="email" placeholder="Email">
+
+            <button type="submit">Add Student</button>
+
+        </form>
+
+        <p id="addMessage"></p>
+
+    </section>
+
+
+    <!-- STUDENT RECORDS -->
+    <section class="panel">
+
+        <div class="section-heading">
+
+            <h2>Student Records</h2>
+
+            <div class="actions">
+
+                <input
+                    id="searchInput"
+                    placeholder="Search by roll number, name or course"
+                >
+
+                <button id="searchBtn">Search</button>
+
+                <button id="refreshBtn" class="secondary-btn">
+                    Refresh
+                </button>
+
+                <button id="exportBtn" class="secondary-btn">
+                    Export CSV
+                </button>
+
+                <!-- AWS S3 BACKUP BUTTON -->
+<button
+    type="button"
+    id="backupBtn"
+    class="secondary-btn"
+>
+    Backup to AWS S3
+</button>
+
+            </div>
+
+        </div>
+
+        <!-- BACKUP STATUS MESSAGE -->
+        <p id="backupMessage"></p>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Roll No.</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Email</th>
+                        <th>Marks</th>
+                        <th>Attendance</th>
+                        <th id="actionsHeading">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentTableBody">
+
+                    <tr>
+                        <td colspan="7">Loading records...</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- UPDATE ACADEMIC DETAILS -->
+    <section class="panel" id="academicPanel">
+
+        <h2>Update Marks and Attendance</h2>
+
+        <form id="academicForm" class="student-form">
+
+            <input
+                id="academicId"
+                type="number"
+                placeholder="Student Database ID"
+                required
+            >
+
+            <input
+                id="marks"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="Marks (0–100)"
+                required
+            >
+
+            <input
+                id="attendance"
+                type="number"
+                min="0"
+                max="100"
+                placeholder="Attendance (0–100)"
+                required
+            >
+
+            <button type="submit">
+                Update Academic Details
+            </button>
+
+        </form>
+
+        <p id="academicMessage"></p>
+
+    </section>
+
+
+    <!-- SYSTEM INFORMATION -->
+    <section class="panel">
+
+        <h2>System Information</h2>
+
+        <div class="system-info">
+
+            <p>Application: Student Record Management System</p>
+
+            <p>Backend: Python Flask</p>
+
+            <p>Database: SQLite local relational database</p>
+
+            <p>AWS architecture: EC2, VPC, IAM and RDS</p>
+
+            <p>Cloud Storage: Floci S3 using Boto3</p>
+
+            <p>Region: ap-south-1</p>
+
+            <p>Data: Synthetic student records</p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+
+</body>
+</html>
